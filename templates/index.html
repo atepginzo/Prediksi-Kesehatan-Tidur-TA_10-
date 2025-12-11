@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prediksi Kesehatan Tidur</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    .glass {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+    }
+    .gradient-border {
+      border: 1px solid rgba(94, 234, 212, 0.25);
+      background-image: radial-gradient(circle at 20% 20%, rgba(94, 234, 212, 0.12), transparent 35%),
+        radial-gradient(circle at 80% 0%, rgba(167, 139, 250, 0.15), transparent 35%);
+    }
+    .pulse {
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.35); }
+      70% { box-shadow: 0 0 0 16px rgba(14, 165, 233, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+  <div class="relative overflow-hidden">
+    <div class="absolute inset-0 opacity-40 pointer-events-none" aria-hidden="true">
+      <div class="w-96 h-96 bg-cyan-500 blur-3xl rounded-full absolute -top-32 -left-10"></div>
+      <div class="w-96 h-96 bg-purple-500 blur-3xl rounded-full absolute top-10 right-0"></div>
+    </div>
+
+    <header class="relative max-w-6xl mx-auto px-6 pt-12 pb-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div>
+          <p class="text-sm uppercase tracking-[0.3em] text-cyan-300">Sleep Disorder Prediction</p>
+          <h1 class="text-3xl md:text-4xl font-semibold text-slate-50 mt-2">Prediksi Kesehatan Tidur</h1>
+          <p class="text-slate-300 mt-3 max-w-2xl">Pantau indikator kesehatan tidur Anda dan dapatkan deteksi dini risiko insomnia atau sleep apnea secara instan.</p>
+        </div>
+        <div class="glass gradient-border rounded-2xl px-5 py-4 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center text-cyan-200 font-semibold">AI</div>
+          <div>
+            <p class="text-sm text-slate-300">Didukung model KNN</p>
+            <p class="text-xs text-slate-400">Skala otomatis & prediksi cepat</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="relative max-w-6xl mx-auto px-6 pb-16 space-y-10">
+      <!-- Form Prediksi -->
+      <section class="glass gradient-border rounded-3xl p-6 md:p-8">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+          <div>
+            <h2 class="text-2xl font-semibold text-slate-50">Masukkan Data Anda</h2>
+            <p class="text-slate-400 text-sm">Isi 7 parameter utama yang memengaruhi kualitas tidur.</p>
+          </div>
+          <span class="px-4 py-2 rounded-full border border-cyan-500/50 text-cyan-200 text-sm bg-cyan-500/10">Mode Gelap Neon</span>
+        </div>
+
+        <form id="predict-form" class="grid md:grid-cols-2 gap-6">
+          <!-- Age -->
+          <div>
+            <label class="text-sm text-slate-200 flex justify-between items-center">Usia <span id="age-val" class="text-cyan-300 font-semibold">25</span></label>
+            <input type="range" id="age" name="age" min="10" max="80" value="25" class="w-full mt-2 accent-cyan-400">
+          </div>
+          <!-- Sleep Duration -->
+          <div>
+            <label class="text-sm text-slate-200 flex justify-between items-center">Durasi Tidur (jam) <span id="sleep-duration-val" class="text-cyan-300 font-semibold">7</span></label>
+            <input type="range" id="sleep_duration" name="sleep_duration" min="3" max="12" step="0.1" value="7" class="w-full mt-2 accent-cyan-400">
+          </div>
+          <!-- Quality of Sleep -->
+          <div>
+            <label class="text-sm text-slate-200 flex justify-between items-center">Kualitas Tidur (1-10) <span id="sleep-quality-val" class="text-cyan-300 font-semibold">7</span></label>
+            <input type="range" id="sleep_quality" name="sleep_quality" min="1" max="10" step="1" value="7" class="w-full mt-2 accent-cyan-400">
+          </div>
+          <!-- Physical Activity Level -->
+          <div>
+            <label class="text-sm text-slate-200 flex justify-between items-center">Aktivitas Fisik (0-100) <span id="physical-activity-val" class="text-cyan-300 font-semibold">50</span></label>
+            <input type="range" id="physical_activity" name="physical_activity" min="0" max="100" step="1" value="50" class="w-full mt-2 accent-cyan-400">
+          </div>
+          <!-- Stress Level -->
+          <div>
+            <label class="text-sm text-slate-200 flex justify-between items-center">Tingkat Stres (1-10) <span id="stress-level-val" class="text-cyan-300 font-semibold">5</span></label>
+            <input type="range" id="stress_level" name="stress_level" min="1" max="10" step="1" value="5" class="w-full mt-2 accent-cyan-400">
+          </div>
+          <!-- Heart Rate -->
+          <div>
+            <label class="text-sm text-slate-200 flex justify-between items-center">Detak Jantung (bpm) <span id="heart-rate-val" class="text-cyan-300 font-semibold">70</span></label>
+            <input type="range" id="heart_rate" name="heart_rate" min="40" max="140" step="1" value="70" class="w-full mt-2 accent-cyan-400">
+          </div>
+          <!-- Daily Steps -->
+          <div>
+            <label class="text-sm text-slate-200 flex justify-between items-center">Langkah Harian <span id="daily-steps-val" class="text-cyan-300 font-semibold">6000</span></label>
+            <input type="range" id="daily_steps" name="daily_steps" min="0" max="20000" step="100" value="6000" class="w-full mt-2 accent-cyan-400">
+          </div>
+
+          <div class="md:col-span-2 flex flex-wrap gap-3 items-center justify-between mt-2">
+            <p class="text-xs text-slate-400">Data Anda tidak disimpan. Hasil prediksi bersifat indikatif, bukan diagnosis medis.</p>
+            <button type="submit" class="px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 text-slate-50 font-semibold shadow-lg shadow-cyan-500/25 hover:shadow-purple-500/30 transition pulse">Prediksi Sekarang</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Visualisasi -->
+      <section class="glass gradient-border rounded-3xl p-6 md:p-8">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <h2 class="text-2xl font-semibold text-slate-50">Visualisasi Model</h2>
+            <p class="text-slate-400 text-sm">Lihat kinerja clustering dan klasifikasi.</p>
+          </div>
+        </div>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="glass rounded-2xl overflow-hidden border border-white/5">
+            <img src="{{ url_for('static', filename='images/elbow_method.png') }}" alt="Elbow Method" class="w-full object-cover">
+            <div class="p-4">
+              <h3 class="text-lg font-semibold text-slate-50">Elbow Method</h3>
+              <p class="text-sm text-slate-400">Menentukan jumlah cluster optimal untuk memahami pola kesehatan tidur.</p>
+            </div>
+          </div>
+          <div class="glass rounded-2xl overflow-hidden border border-white/5">
+            <img src="{{ url_for('static', filename='images/confusion_matrix.png') }}" alt="Confusion Matrix" class="w-full object-cover">
+            <div class="p-4">
+              <h3 class="text-lg font-semibold text-slate-50">Confusion Matrix</h3>
+              <p class="text-sm text-slate-400">Evaluasi akurasi model dalam mengklasifikasikan kondisi tidur.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hasil -->
+      <section class="glass gradient-border rounded-3xl p-6 md:p-8">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-3 h-3 rounded-full bg-cyan-400 animate-ping"></div>
+          <h2 class="text-2xl font-semibold text-slate-50">Hasil Prediksi</h2>
+        </div>
+        <div id="result-card" class="rounded-2xl border border-white/5 bg-slate-900/70 p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <p class="text-sm text-slate-400">Status saat ini</p>
+            <p id="result-label" class="text-2xl font-semibold text-slate-200">Belum ada prediksi</p>
+          </div>
+          <span id="result-pill" class="px-4 py-2 rounded-full text-sm font-semibold border border-slate-500 text-slate-300">Menunggu input...</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const fields = [
+      { id: 'age', label: 'age-val' },
+      { id: 'sleep_duration', label: 'sleep-duration-val' },
+      { id: 'sleep_quality', label: 'sleep-quality-val' },
+      { id: 'physical_activity', label: 'physical-activity-val' },
+      { id: 'stress_level', label: 'stress-level-val' },
+      { id: 'heart_rate', label: 'heart-rate-val' },
+      { id: 'daily_steps', label: 'daily-steps-val' },
+    ];
+
+    fields.forEach(({ id, label }) => {
+      const input = document.getElementById(id);
+      const display = document.getElementById(label);
+      input.addEventListener('input', () => {
+        display.textContent = input.value;
+      });
+    });
+
+    const form = document.getElementById('predict-form');
+    const resultLabel = document.getElementById('result-label');
+    const resultPill = document.getElementById('result-pill');
+    const resultCard = document.getElementById('result-card');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = Object.fromEntries(new FormData(form).entries());
+
+      resultLabel.textContent = 'Memproses...';
+      resultPill.textContent = 'Menghitung';
+      resultPill.className = 'px-4 py-2 rounded-full text-sm font-semibold border border-cyan-400 text-cyan-200 bg-cyan-500/20';
+
+      try {
+        const res = await fetch('/predict', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (data.error) throw new Error(data.error);
+
+        const label = data.result || 'Tidak diketahui';
+        resultLabel.textContent = label;
+
+        if (label.toLowerCase().includes('sehat')) {
+          resultPill.textContent = 'Sehat';
+          resultPill.className = 'px-4 py-2 rounded-full text-sm font-semibold border border-emerald-400 text-emerald-200 bg-emerald-500/15';
+          resultCard.className = 'rounded-2xl border border-emerald-400/40 bg-emerald-900/30 p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4';
+        } else {
+          resultPill.textContent = 'Gangguan Tidur';
+          resultPill.className = 'px-4 py-2 rounded-full text-sm font-semibold border border-rose-400 text-rose-200 bg-rose-500/15';
+          resultCard.className = 'rounded-2xl border border-rose-400/40 bg-rose-900/30 p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4';
+        }
+      } catch (err) {
+        resultLabel.textContent = 'Gagal memproses';
+        resultPill.textContent = err.message;
+        resultPill.className = 'px-4 py-2 rounded-full text-sm font-semibold border border-amber-400 text-amber-200 bg-amber-500/15';
+        resultCard.className = 'rounded-2xl border border-amber-400/40 bg-amber-900/30 p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4';
+      }
+    });
+  </script>
+</body>
+</html>
